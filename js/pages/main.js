@@ -16,6 +16,7 @@ define(
 		const jobs = require('./jobs/index');
 		const configuration = require('./configuration/index');
 		const feedback = require('./feedback/index');
+		const assistant = require('./assistant/index');
 		const tools = require('./tools/index');
 
 		// order of nav items in left-nav will appear in the following order:
@@ -36,6 +37,7 @@ define(
 			jobs,
 			configuration,
 			feedback,
+			assistant,
 			tools
 		};
 	}

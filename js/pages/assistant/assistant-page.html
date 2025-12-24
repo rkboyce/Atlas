@@ -1,0 +1,54 @@
+<div class="assistant-page">
+  <div class="assistant-page__form">
+    <div class="form-group">
+      <label>Study intent</label>
+      <textarea rows="4" class="form-control" placeholder="Describe the study goal" data-bind="value: studyIntent"></textarea>
+    </div>
+    <div class="assistant-page__tasks" data-bind="foreach: tasks">
+      <label class="radio-inline">
+        <input type="radio" name="assistant-task" data-bind="value: id, checked: $parent.task"> <span data-bind="text: label"></span>
+      </label>
+    </div>
+    <div class="text-warning" data-bind="visible: !isSupportedTask()">
+      Prototype note: assistant actions are currently enabled only for concept set review.
+    </div>
+    <div class="assistant-page__field" data-bind="visible: canSelectConceptSet">
+      <label>Concept Set ID</label>
+      <input type="text" class="form-control" placeholder="e.g. 101" data-bind="value: conceptSetId">
+    </div>
+    <div class="assistant-page__actions">
+      <button class="btn btn-primary" data-bind="click: analyze, enable: canAnalyze() && !isLoading()">Analyze</button>
+      <span class="text-muted" data-bind="visible: isLoading">Working...</span>
+    </div>
+    <div class="assistant-page__error text-danger" data-bind="visible: error">
+      <span data-bind="text: error"></span>
+    </div>
+  </div>
+
+  <div class="assistant-page__results" data-bind="if: plan">
+    <h4>Plan</h4>
+    <div data-bind="text: plan"></div>
+
+    <div data-bind="if: findings().length">
+      <h4>Findings</h4>
+      <ul data-bind="foreach: findings">
+        <li data-bind="text: message || id"></li>
+      </ul>
+    </div>
+
+    <div data-bind="if: prepared">
+      <h4>Prepared change</h4>
+      <div data-bind="text: prepared().label || 'Prepared mutation'"></div>
+      <div class="assistant-page__preview" data-bind="if: prepared().preview_changes && prepared().preview_changes.length">
+        <div data-bind="foreach: prepared().preview_changes">
+          <div>Concept <span data-bind="text: conceptId"></span>: includeDescendants <span data-bind="text: from && from.includeDescendants"></span> → <span data-bind="text: to && to.includeDescendants"></span></div>
+        </div>
+      </div>
+      <button class="btn btn-success" data-bind="click: applyTop, enable: nonce() && !isLoading()">Apply</button>
+    </div>
+
+    <div class="assistant-page__apply-result text-success" data-bind="visible: applyResult">
+      <span data-bind="text: applyResult"></span>
+    </div>
+  </div>
+</div>
